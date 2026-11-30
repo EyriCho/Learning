@@ -7,16 +7,16 @@
 // @lc code=start
 public class Solution {
     public bool IsValid(string s) {
-        var stack = new Stack<char>();
+        Stack stack = new Stack<char>();
         
-        var dict = new Dictionary<char, char> 
+        Dictionary<char, char> dict = new () 
         {
             { ')', '(' },
             { ']', '[' },
             { '}', '{' }
         };
         
-        foreach(var c in s)
+        foreach(char c in s)
         {
             if (!dict.ContainsKey(c))
             {

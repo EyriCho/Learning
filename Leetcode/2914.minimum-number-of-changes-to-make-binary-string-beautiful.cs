@@ -7,29 +7,14 @@
 // @lc code=start
 public class Solution {
     public int MinChanges(string s) {
-        int l = 0,
-            r = 0,
-            result = 0;
-
-        while (l < s.Length)
+        int result = 0;
+        for (int i = 0; i < s.Length; i += 2)
         {
-            r = l;
-            while (r < s.Length &&
-                s[r] == s[l])
-            {
-                r++;
-            }
-
-            if ((r - l) % 2 == 1)
+            if (s[i] != s[i + 1])
             {
                 result++;
-                r++;
             }
-
-            l = r;
         }
-
-        return result;
     }
 }
 // @lc code=end

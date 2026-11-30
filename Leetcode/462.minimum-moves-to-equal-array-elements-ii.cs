@@ -8,10 +8,10 @@
 public class Solution {
     public int MinMoves2(int[] nums) {
         Array.Sort(nums);
-        var mid = (nums.Length - 1) / 2;
+        int mid = (nums.Length - 1) / 2;
         
         int result = 0;
-        foreach (var num in nums)
+        foreach (int num in nums)
         {
             result += Math.Abs(num - nums[mid]);
         }

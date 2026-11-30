@@ -28,7 +28,6 @@ public class Solution {
                 continue;
             }
 
-
             for (int j = 0; j < grid[0].Length; j++)
             {
                 if (rows[i] == 1 && columns[j] == 1 && grid[i][j] == 1)

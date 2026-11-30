@@ -17,11 +17,13 @@ public class Solution {
             {
                 increase++;
                 decrease = 1;
+                longest = Math.Max(longest, increase);
             }
             else if (nums[i] < nums[i - 1])
             {
                 increase = 1;
                 decrease++;
+                longest = Math.Max(longest, decrease);
             }
             else
             {
@@ -29,8 +31,6 @@ public class Solution {
                 decrease = 1;
             }
 
-            longest = Math.Max(longest, increase);
-            longest = Math.Max(longest, decrease);
         }
 
         return longest;

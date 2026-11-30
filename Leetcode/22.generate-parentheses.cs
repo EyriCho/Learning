@@ -7,31 +7,39 @@
 // @lc code=start
 public class Solution {
     public IList<string> GenerateParenthesis(int n) {
-        var result = new List<string>();
-        
-        var temp = new char[n * 2];
-        void Helper(int i, int l, int r)
+        List<string> result = new ();
+        char[] array = new char[n << 1];
+
+        void Helper(int idx, int l, int r)
         {
-            if (l == n)
+            if (l == 0 && r == 0)
             {
-                while (r++ < n)
-                    temp[i++] = ')';
-                result.Add(new string(temp));
+                result.Add(new string(array));
+                return ;
             }
-            else
+
+            if (l == 0)
             {
-                temp[i] = '(';
-                Helper(i + 1, l + 1, r);
-                if (l > r)
+                while (r-- > 0)
                 {
-                    temp[i] = ')';
-                    Helper(i + 1, l, r + 1);
+                    array[idx++] = ')';
                 }
+                result.Add(new string(array));
+                return;
+            }
+
+            array[idx] = '(';
+            Helper(idx + 1, l - 1, r);
+
+            if (l < r)
+            {
+                array[idx] = ')';
+                Helper(idx + 1, l, r - 1);
             }
         }
-        
-        Helper(0, 0, 0);
-        
+
+        Helper(0, n, n);
+
         return result;
     }
 }

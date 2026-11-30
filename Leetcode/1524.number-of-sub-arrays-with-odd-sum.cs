@@ -7,27 +7,26 @@
 // @lc code=start
 public class Solution {
     public int NumOfSubarrays(int[] arr) {
-        int result = 0,
-            odd = 0,
-            even = 0,
-            temp = 0;
+        long result = 0L,
+            sum = 0L,
+            odd = 0L,
+            even = 1L;
+            
         foreach (int num in arr)
         {
-            if (num % 2 == 0)
+            sum += num;
+            if ((sum & 1) == 0)
             {
-                result = (result + odd) % 1_000_000_007;
-                even += 1;
+                result += odd;
+                even++;
             }
             else
             {
-                result = (result + even + 1) % 1_000_000_007;
-                temp = odd;
-                odd = even + 1;
-                even = temp;
+                result += even;
+                odd++;
             }
         }
-
-        return result;
+        return (int)(result % 1_000_000_007L);
     }
 }
 // @lc code=end

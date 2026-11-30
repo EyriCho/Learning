@@ -6,22 +6,26 @@
 
 // @lc code=start
 public class Solution {
-    public int ScoreOfParentheses(string S) {
+    public int ScoreOfParentheses(string s) {
         int result = 0,
-            count = 0;
-        
-        for (int i = 0; i < S.Length; i++)
+            depth = 0;
+
+        for (int i = 0; i < s.Length; i++)
         {
-            if (S[i] == '(')
-                count++;
+            if (s[i] == '(')
+            {
+                depth++;
+            }
             else
             {
-                count--;
-                if (S[i - 1] == '(')
-                    result += 1 << count;
+                depth--;
+                if (s[i - 1] == '(')
+                {
+                    result += 1 << depth;
+                }
             }
         }
-        
+
         return result;
     }
 }

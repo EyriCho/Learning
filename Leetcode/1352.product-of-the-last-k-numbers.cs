@@ -6,39 +6,32 @@
 
 // @lc code=start
 public class ProductOfNumbers {
-
-    List<int> products;
-    int zero = -1;
-    int current;
+    private List<int> prefix;
 
     public ProductOfNumbers() {
-        products = new ();
-        current = 1;
+        prefix = new ();
+        prefix.Add(1);
     }
     
     public void Add(int num) {
         if (num == 0)
         {
-            zero = products.Count;
-            current = 1;
-            products.Add(1);
+            prefix.Clear();
+            prefix.Add(1);
         }
-        else
+        else 
         {
-            products.Add(current);
-            current *= num;
+            prefix.Add(prefix[^1] * num);
         }
     }
     
     public int GetProduct(int k) {
-        if (zero == -1 || products.Count - k > zero)
-        {
-            return current / products[^k];
-        }
-        else
+        if (k >= prefix.Count)
         {
             return 0;
         }
+
+        return prefix[^1] / prefix[^(k + 1)];
     }
 }
 
